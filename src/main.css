@@ -1,0 +1,218 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@import "tailwindcss";
+
+/* Cloudcore.exe - Base Styles */
+
+@layer base {
+    body{
+        margin: 0;
+        font-family: 'Pixelify Sans', sans-serif;
+        background-color: #EAF6FF;
+        color: #475569;
+        transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    button {
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+}
+
+/* Color Themes */
+
+/* Light Theme */
+.theme-light {
+    --app-bg: #EAF6FF;
+    --app-surface: #FFFFFF;
+    --app-text: #474469;
+    --app-muted: #718096;
+    --app-accent: #A5C8F5;
+    --app-border: #D5E7F7;
+}
+
+/* Dark Theme */
+.theme-dark {
+    --app-bg: #202638;
+    --app-surface: #30394F;
+    --app-text: #F1F5F9;
+    --app-muted: #CBD5E1;
+    --app-accent: #829DD6;
+    --app-border: #475569;
+}
+
+/* Apply Theme */
+.theme-light, .theme-dark {
+    background-color: var(--app-bg);
+    color:var(--app-text);
+    min-height: 100vh;
+}
+
+/* Font Accessibility */
+.font-standard {
+    font-family: 'Pixelify Sans', sans-serif;
+}
+
+.font-easy-read {
+    font-family: 'Nunito', Arial, sans-serif;
+}
+
+/* Form Controls with Selected Font */
+.font-standard button, .font-standard input, .font-standard select {
+    font-family: 'Pixelify Sans', sans-serif;
+}
+
+.font-easy-read button, .font-easy-read input, .font-easy-read select {
+    font-family: 'Nunito', Arial, sans-serif;
+}
+
+
+/* Apply selected theme colors */
+.theme-light, .theme-dark {
+    background-color: var(--app-bg);
+    color: var(--app-text);
+}
+
+/* Make the App Fill Screen */
+html, body, #app {
+    min-height: 100%;
+    margin: 0;
+}
+
+/* Weather Effects */
+
+/* Effects below card */
+.weather-card > :not(.weather-overlay){
+    position: relative;
+    z-index: 2;
+}
+
+/* Overlay Container */
+.weather-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    overflow: hidden;
+    border-radius: inherit;
+}
+
+/* Rain */
+.weather-rain::before, .weather-rain::after {
+    content: "";
+    position: absolute;
+    inset: -100% 0;
+    background-image: radial-gradient(ellipse, rgba(255, 255, 255, 0.65) 0px, rgba(255, 255, 255, 0.65) 2px, transparent 3px);
+    background-size: 65px 85px;
+    background-position: 10px 15px;
+    animation: rain-fall 4s linear infinite;
+}
+
+.weather-rain::after {
+    background-size: 90px 110px;
+    background-position: 40px 35px;
+    opacity: 0.4;
+    animation-duration: 5.5s;
+    animation-delay: -2s;
+}
+
+/* Snow */
+.weather-snow::before, .weather-snow::after {
+    content: "";
+    position: absolute;
+    inset: -50%;
+    background-image: radial-gradient(circle, rgba(255, 255, 255, 0.8) 1.5px, transparent 2px);
+    background-size: 75px 75px;
+    animation: snow-fall 10s linear infinite;
+    
+}
+
+.weather-snow::after {
+    background-size: 110px 110px;
+    background-position: 35px 20px;
+    opacity: 0.5;
+    animation-duration: 15s;
+}
+
+/* Rain Animation */
+@keyframes rain-fall {
+    from { transform: translateY(-20%); }
+    to { transform: translateY(20%); }
+}
+
+/* Snow Animation */
+@keyframes snow-fall {
+    from { transform: translateY(-15%) translateX(0); }
+    to { transform: translateY(15%) translateX(10px); }
+}
+
+/* Reduced-motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .weather-rain::before, .weather-rain::after, .weather-snow::before, .weather-snow::after {
+        animation: none;
+    }
+}
+
+/* Themed Components */
+
+/*Main Background */
+.theme-light {
+    background-color: #EAF6FF;
+    color: #474469
+}
+
+.theme-dark {
+    background-color: #202638;
+    color: #F1F5F9
+}
+
+/* Panels and Settings Cards */
+.theme-light .app-panel {
+    background-color: #FFFFFF;
+    color: #475569;
+    border: 1px solid #D5E7F7;
+}
+
+.theme-dark .app-panel {
+    background-color: #30394F;
+    color: #F1F5F9;
+    border: 1px solid #475569;
+}
+
+/* Secondary Text */
+.theme-light .app-muted {
+    color: #718096;
+}
+
+.theme-dark .app-muted {
+    color: #CBD5E1;
+}
+
+/* Buttons */
+.theme-light .app-button {
+    background-color: #DCEEFF;
+    color: #474469;
+}
+
+.theme-dark .app-button {
+    background-color: #465675;
+    color: #F1F5F9;
+}
+
+.theme-light .app-button:hover {
+    background-color: #C8E2FA;
+}
+
+.theme-dark .app-button:hover {
+    background-color: #586B91;
+}
+
+/* Borders */
+.theme-light .app-border {
+    border-color: #D5E7F7;
+}
+
+.theme-dark .app-border {
+    border-color: #475569;
+}
