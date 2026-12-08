@@ -81,7 +81,7 @@ const getFavoriteWeather = async () => {
 
   //Find Weather in Saved Locations
   for (const city of favorites.value) {
-    const res = await fetch(`http://api.weatherapi.com/v1/forecast.json?key=70db0f179fd844bfacf15345262711&q=${encodeURIComponent(`${city.lat},${city.lon}`)}`
+    const res = await fetch(`https://api.weatherapi.com/v1/forecast.json?key=70db0f179fd844bfacf15345262711&q=${encodeURIComponent(`${city.lat},${city.lon}`)}`
   )
 
   const data = await res.json()
@@ -193,7 +193,7 @@ function updateSetting(setting, value) {
          <!-- Current Weather Preview -->
           <div v-if="findFavoriteWeather(city)" class="flex items-center gap-2 mt-1">
 
-            <img :src="'http:' + findFavoriteWeather(city).current.condition.icon" alt="Weather Icon" width="40"/>
+            <img :src="'https:' + findFavoriteWeather(city).current.condition.icon" alt="Weather Icon" width="40"/>
 
             <span class="text-xl font-bold"> {{ Math.round(settings.temperature === 'f' ? findFavoriteWeather(city).current.temp_f : findFavoriteWeather(city).current.temp_c) }}&deg;
             </span>

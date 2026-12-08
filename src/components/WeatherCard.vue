@@ -133,7 +133,7 @@ const saveFavorite = () => {
                     }) 
                     }}
                     </p>
-                    <img :src="'http:' + hour.condition.icon" :alt="hour.condition.text" width="55" class="mx-auto"/>
+                    <img :src="'https:' + hour.condition.icon" :alt="hour.condition.text" width="55" class="mx-auto"/>
                     <p class="font-bold text-lg"> {{ Math.round(props.settings?.temperature === 'f' ? hour.temp_f : hour.temp_c) }}&deg;</p>
                     <p class="text-xs opacity-80"> {{ hour.condition.text }} </p>
                 </div> 
@@ -165,7 +165,7 @@ const saveFavorite = () => {
             
              <!-- The Weather ICONS -->
               <div class="flex-1 text center">
-                <img :src="'http:' + day.day.condition.icon" :alt="day.day.condition.text" width="60" class="mx-auto"/>
+                <img :src="'https:' + day.day.condition.icon" :alt="day.day.condition.text" width="60" class="mx-auto"/>
 
                 <p class="text-xs opacity-80"> {{ day.day.condition.text }}</p>
               </div>
